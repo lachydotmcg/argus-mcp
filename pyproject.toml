@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "argus-mcp"
+version = "0.1.0"
+description = "MCP server wrapper for Argus self-OSINT scans."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "lachydotmcg" }]
+keywords = ["mcp", "osint", "privacy", "security", "argus", "claude"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+]
+dependencies = [
+    "mcp[cli]>=1.27,<2",
+]
+
+[project.optional-dependencies]
+dev = []
+
+[project.urls]
+Homepage = "https://github.com/lachydotmcg/argus"
+Repository = "https://github.com/lachydotmcg/argus-mcp"
+
+[project.scripts]
+argus-mcp = "argus_mcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
